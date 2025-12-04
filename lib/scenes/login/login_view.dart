@@ -49,12 +49,12 @@ class _LoginViewState extends State<LoginView> {
   }
 
   Widget _buildForgotButton(BuildContext context) {
-    return ButtonAction(
-      title: 'Esqueci minha senha',
-      onClick: () => widget.viewModel.onForgotPasswordTap(context),
-      backgroundColor: AppColors.greyLight,
-      textColor: AppColors.textPrimary,
-      height: 40,
+    return Align(
+      alignment: Alignment.center,
+      child: TextButton(
+        onPressed: () => widget.viewModel.onForgotPasswordTap(context),
+        child: const Text('Esqueci minha senha'),
+      ),
     );
   }
 
@@ -75,6 +75,13 @@ class _LoginViewState extends State<LoginView> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Center(
+          child: Text(
+            'Login',
+            style: AppTypography.heading3,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
         _buildEmailInput(),
         const SizedBox(height: AppSpacing.md),
         _buildPasswordInput(),
